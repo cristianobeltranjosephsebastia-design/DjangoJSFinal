@@ -1,0 +1,43 @@
+{% extends "dashboard/base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard General</h2>
+
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card p-3 shadow-sm">
+            <h4>Usuarios registrados</h4>
+            <p class="display-6">{{ users }}</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-3 shadow-sm">
+            <h4>PDFs Generados</h4>
+            <p class="display-6">{{ pdfs }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="card p-4 shadow-sm">
+    <h4>Actividad (Gráfica)</h4>
+    <canvas id="myChart"></canvas>
+</div>
+
+<script>
+    const ctx = document.getElementById('myChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ chart_labels| safe }},
+        datasets: [{
+            label: 'PDFs generados',
+            data: {{ chart_data| safe }},
+        }]
+    }
+});
+</script>
+
+{% endblock %}

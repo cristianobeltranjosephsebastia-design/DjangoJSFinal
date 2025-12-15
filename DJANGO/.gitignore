@@ -1,0 +1,29 @@
+# ======================
+# PYTHON / DJANGO
+# ======================
+*.pyc
+__pycache__/
+db.sqlite3
+/static/
+.env
+.env.*
+*.log
+
+# ======================
+# VENV
+# ======================
+venv/
+env/
+
+# ======================
+# NODE
+# ======================
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# ======================
+# EDITOR CONFIG
+# ======================
+.vscode/
+.idea/
